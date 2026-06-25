@@ -1,0 +1,1206 @@
+/* =========================================================
+   Design System 2 — Wizard Styles
+   Course Create/Edit — Step Wizard
+   ========================================================= */
+
+/* ---------- Color Tokens (Neutral Palette) ---------- */
+:root {
+  /* Surface */
+  --d2-surface-primary:     #f4f6f8; /* Soft grey for inputs */
+  --d2-surface-on-page:     #ffffff;
+  --d2-surface-secondary:   #f8fafc;
+  --d2-surface-tertiary:    #e9ecef;
+  --d2-surface-on-surface:  #ffffff;
+
+  /* Text */
+  --d2-text-title:          #111827;
+  --d2-text-body:           #374151;
+  --d2-text-caption:        #6b7280;
+
+  /* Border */
+  --d2-border-fourth:       #e5e7eb;
+  --d2-border-tertiary:     #d1d5db;
+
+  /* Radius */
+  --d2-radius-16:           16px;
+  --d2-radius-12:           12px;
+  --d2-radius-8:            8px;
+}
+
+/* =========================================================
+   Main Wizard Container
+   ========================================================= */
+.d2-wizard-wrapper {
+  background: var(--d2-surface-on-page);
+  border-radius: var(--d2-radius-16);
+  border: 1px solid var(--d2-border-fourth);
+  padding: 24px 28px 32px;
+  margin: 0 0 32px;
+}
+
+/* =========================================================
+   Breadcrumb
+   ========================================================= */
+.d2-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.d2-breadcrumb a,
+.d2-breadcrumb .d2-crumb {
+  font-size: var(--typography-body-secondary-size, 13px);
+  color: var(--d2-text-body);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.d2-breadcrumb a:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+.d2-breadcrumb .d2-crumb-active {
+  font-size: var(--typography-body-secondary-size, 13px);
+  color: var(--primary);
+  font-weight: var(--Weight-Medium, 500);
+}
+.d2-breadcrumb .d2-crumb-sep {
+  color: var(--d2-text-caption);
+  font-size: 12px;
+}
+
+/* =========================================================
+   Title Row
+   ========================================================= */
+.d2-wizard-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.d2-wizard-main-title {
+  font-size: 24px;
+  font-weight: var(--Weight-Bold, 700);
+  color: var(--d2-text-title);
+  line-height: 1.3;
+  margin: 0;
+}
+.d2-draft-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--d2-border-tertiary);
+  font-size: 11px;
+  font-weight: var(--Weight-SemiBold, 600);
+  color: var(--d2-text-caption);
+  letter-spacing: 0.5px;
+  background: var(--d2-surface-secondary);
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* Progress block */
+.d2-progress-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 160px;
+}
+.d2-progress-label {
+  font-size: var(--typography-body-primary-size, 14px);
+  font-weight: var(--Weight-SemiBold, 600);
+  color: var(--primary);
+}
+.d2-progress-bar-track {
+  width: 160px;
+  height: 6px;
+  background: var(--d2-surface-tertiary);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.d2-progress-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+/* Step subtitle */
+.d2-wizard-step-subtitle {
+  font-size: var(--typography-body-secondary-size, 13px);
+  color: var(--d2-text-caption);
+  margin: 2px 0 20px;
+}
+
+/* =========================================================
+   Steps Row
+   ========================================================= */
+.d2-steps-row {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  margin-top: 16px;
+  overflow-x: auto;
+  gap: 0;
+  width: 100%;
+}
+
+/* Step item */
+.d2-step-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 50px;
+  padding: 4px;
+  transition: background 0.3s ease;
+}
+
+/* Hover State for Step Item */
+.d2-step-item:hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+/* Circle */
+.d2-step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--typography-caption-size, 12px);
+  font-weight: var(--Weight-SemiBold, 600);
+  color: #fff;
+  background: var(--d2-surface-tertiary);
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+  z-index: 1;
+}
+
+/* Active State Circle */
+.d2-step-item.is-active .d2-step-circle {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px rgba(var(--primary-rgb, 22, 163, 74), 0.15);
+}
+
+/* Hover State Circle */
+.d2-step-item:hover .d2-step-circle {
+  background: #ffffff;
+  color: var(--d2-text-title);
+  box-shadow: none;
+}
+
+/* Step label — hidden by default, visible on active or hover */
+.d2-step-label {
+  font-size: var(--typography-caption-size, 12px);
+  color: var(--d2-text-caption);
+  white-space: nowrap;
+  margin-left: 8px;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: max-width 0.25s ease, opacity 0.2s, color 0.2s, padding-right 0.25s;
+}
+
+/* Active State Label */
+.d2-step-item.is-active .d2-step-label {
+  max-width: 200px;
+  opacity: 1;
+  visibility: visible;
+  color: var(--primary);
+  font-weight: var(--Weight-SemiBold, 600);
+  padding-right: 12px;
+}
+
+/* Hover State Label */
+.d2-step-item:hover .d2-step-label {
+  max-width: 200px;
+  opacity: 1;
+  visibility: visible;
+  color: var(--d2-text-title);
+  font-weight: var(--Weight-Medium, 500);
+  padding-right: 12px;
+}
+
+/* Connector line — fills remaining space between steps */
+.d2-step-connector {
+  flex: 1;
+  height: 1px;
+  background: var(--d2-border-fourth);
+  min-width: 16px;
+}
+
+/* =========================================================
+   Section Cards (Basic Details / Course Media / Description)
+   ========================================================= */
+.d2-section-card {
+  background: var(--d2-surface-on-page);
+  border-radius: var(--d2-radius-16);
+  border: 1px solid var(--d2-border-fourth);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.d2-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.d2-section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--d2-radius-8);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.d2-section-icon svg,
+.d2-section-icon .icons {
+  color: var(--primary) !important;
+}
+.d2-section-title {
+  font-size: var(--typography-heading-2-size, 20px);
+  font-weight: var(--Weight-Bold, 700);
+  color: var(--d2-text-title);
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   Field Labels
+   ========================================================= */
+.d2-field-label {
+  font-size: var(--typography-body-secondary-size, 13px);
+  font-weight: var(--Weight-Medium, 500);
+  color: var(--d2-text-title);
+  margin-bottom: 6px;
+  display: block;
+}
+.d2-field-label .required-star {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+/* =========================================================
+   Type Course Cards
+   ========================================================= */
+.d2-type-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+@media (max-width: 576px) {
+  .d2-type-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.d2-type-card {
+  background: var(--d2-surface-secondary);
+  border: 2px solid var(--d2-border-tertiary);
+  border-radius: var(--d2-radius-12);
+  padding: 16px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  text-align: center;
+  position: relative;
+}
+.d2-type-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.d2-type-card.is-selected {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, var(--d2-surface-secondary));
+}
+.d2-type-card-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--d2-radius-8);
+  background: var(--d2-surface-tertiary);
+}
+.d2-type-card.is-selected .d2-type-card-icon {
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+.d2-type-card-name {
+  font-size: var(--typography-body-primary-size, 14px);
+  font-weight: var(--Weight-Medium, 500);
+  color: var(--d2-text-body);
+  margin-bottom: 4px;
+  display: block;
+}
+.d2-type-card-desc {
+  font-size: var(--typography-caption-size, 12px);
+  color: var(--d2-text-caption);
+  line-height: 1.4;
+}
+
+/* =========================================================
+   Language Toggle
+   ========================================================= */
+.d2-lang-toggle {
+  display: inline-flex;
+  background: var(--d2-surface-tertiary);
+  border-radius: 100px;
+  padding: 3px;
+  gap: 0;
+}
+.d2-lang-btn {
+  padding: 5px 18px;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  color: var(--d2-text-caption);
+  font-size: var(--typography-caption-size, 12px);
+  font-weight: var(--Weight-Regular, 400);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1.5;
+}
+.d2-lang-btn.is-active,
+.d2-lang-btn:focus {
+  background: var(--d2-surface-on-surface, #fff);
+  color: var(--d2-text-title);
+  font-weight: var(--Weight-Medium, 500);
+  outline: none;
+}
+
+/* =========================================================
+   Cover Image Upload Area
+   ========================================================= */
+.d2-upload-area {
+  border: 1.5px dashed var(--d2-border-tertiary);
+  border-radius: var(--d2-radius-12);
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: var(--d2-surface-secondary);
+  min-height: 140px;
+  text-align: center;
+  gap: 8px;
+  position: relative;
+}
+.d2-upload-area:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 4%, var(--d2-surface-secondary));
+}
+.d2-upload-area input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.d2-upload-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--d2-text-caption);
+}
+.d2-upload-label {
+  font-size: var(--typography-caption-size, 12px);
+  color: var(--d2-text-caption);
+}
+
+/* Media row items (Icon / Demo Video) */
+.d2-media-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--d2-border-fourth);
+}
+.d2-media-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.d2-media-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--d2-radius-8);
+  background: var(--d2-surface-secondary);
+  border: 1px solid var(--d2-border-fourth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.d2-media-meta {
+  flex: 1;
+}
+.d2-media-label {
+  font-size: var(--typography-body-secondary-size, 13px);
+  font-weight: var(--Weight-Medium, 500);
+  color: var(--d2-text-title);
+  display: block;
+  margin-bottom: 2px;
+}
+.d2-media-hint {
+  font-size: var(--typography-caption-size, 12px);
+  color: var(--d2-text-caption);
+}
+
+/* Video URL button */
+.d2-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  border: 1.5px solid var(--d2-border-tertiary);
+  border-radius: var(--d2-radius-8);
+  background: transparent;
+  font-size: var(--typography-caption-size, 12px);
+  font-weight: var(--Weight-Medium, 500);
+  color: var(--d2-text-body);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  margin-top: 6px;
+  width: 100%;
+}
+.d2-btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Circular thumb variant for Course Icon — 64×64 */
+.d2-media-thumb--circle {
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+/* Demo Video card — white background + Border/fourth */
+.d2-demo-video-card {
+  background: var(--d2-surface-on-page);
+  border: 1px solid var(--d2-border-fourth);
+  border-radius: var(--d2-radius-12);
+  padding: 16px;
+}
+
+/* Add Video URL button — white, full-width, pill shape, Border/Tertiary */
+.d2-btn-add-video {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: 1.5px solid var(--d2-border-tertiary);
+  border-radius: 100px;
+  background: #ffffff;
+  font-size: var(--typography-body-secondary-size, 13px);
+  font-weight: var(--Weight-SemiBold, 600);
+  color: var(--d2-text-title);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+.d2-btn-add-video:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Upload area — make it a proper click target */
+.d2-upload-area {
+  cursor: pointer;
+}
+.d2-upload-area:active {
+  opacity: 0.85;
+}
+.d2-wizard-wrapper .form-control,
+.d2-section-card .form-control {
+  border: 1px solid var(--d2-border-tertiary);
+  border-radius: var(--d2-radius-8);
+  background: var(--d2-surface-primary, #f4f6f8);
+  color: var(--d2-text-body);
+  font-size: var(--typography-body-secondary-size, 13px);
+  padding: 9px 14px;
+  transition: border-color 0.2s;
+}
+.d2-wizard-wrapper .form-control:focus,
+.d2-section-card .form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+  outline: none;
+}
+.d2-wizard-wrapper .form-control::placeholder,
+.d2-section-card .form-control::placeholder {
+  color: var(--d2-text-caption);
+}
+
+/* =========================================================
+   Two-column layout for Step 1
+   ========================================================= */
+.d2-wizard-content-row {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 991px) {
+  .d2-wizard-content-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Form divider
+   ========================================================= */
+.d2-field-divider {
+  height: 1px;
+  background: var(--d2-border-fourth);
+  margin: 16px 0;
+}
+
+/* =========================================================
+   Input Suffix (e.g. 'Minutes')
+   ========================================================= */
+.d2-input-suffix {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--typography-body-secondary-size, 13px);
+  font-weight: var(--Weight-SemiBold, 600);
+  color: var(--d2-text-title);
+  pointer-events: none;
+}
+
+/* =========================================================
+   Learning Experience Feature Toggles
+   ========================================================= */
+.d2-toggles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .d2-toggles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.d2-toggle-card {
+  background: var(--d2-surface-secondary);
+  border-radius: var(--d2-radius-12);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.d2-toggle-label {
+  font-size: var(--typography-body-secondary-size, 13px);
+  font-weight: var(--Weight-SemiBold, 600);
+  color: var(--d2-text-title);
+  margin: 0;
+}
+
+/* Custom Green Switch for Wizard */
+.d2-switch {
+  padding-left: 44px;
+  min-height: 24px;
+  margin-bottom: 0;
+}
+.d2-switch .custom-control-label {
+  margin-left: -50px; 
+}
+.d2-switch .custom-control-label::before {
+  border-radius: 20px;
+  width: 44px;
+  height: 24px;
+  background-color: var(--d2-border-tertiary);
+  border: none;
+  top: 0;
+  left: 6px;
+}
+.d2-switch .custom-control-label::after {
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  top: 2px;
+  left: 8px;
+  background-color: #fff;
+  transition: transform 0.2s;
+}
+.d2-switch .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: #0b5e43; /* Green from design */
+}
+.d2-switch .custom-control-input:checked ~ .custom-control-label::after {
+  transform: translateX(20px);
+}
+
+/* =========================================================
+   Step 3: Pricing & Enrollment
+   ========================================================= */
+
+/* Segment Control (Paid / Free) */
+.d2-segment-control {
+  background: var(--d2-surface-tertiary);
+  border-radius: 100px;
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.d2-segment-btn {
+  background: transparent;
+  border: none;
+  border-radius: 100px;
+  padding: 8px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--d2-text-caption);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.d2-segment-btn.is-active {
+  background: var(--d2-surface-on-page);
+  color: var(--d2-text-title);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Currency Select inside Price Input */
+.d2-currency-select {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  bottom: 1px;
+  border: none;
+  background: transparent;
+  border-left: 1px solid var(--d2-border-fourth);
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--d2-text-title);
+  font-weight: 600;
+  border-radius: 0 var(--d2-radius-8) var(--d2-radius-8) 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.d2-currency-wrap {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  bottom: 1px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: transparent;
+  border-left: 1px solid var(--d2-border-fourth);
+  color: var(--d2-text-title);
+  font-weight: 600;
+  font-size: 13px;
+  gap: 6px;
+  border-radius: 0 var(--d2-radius-8) var(--d2-radius-8) 0;
+}
+
+/* Pro Tip Card */
+.d2-pro-tip-card {
+  background: #f0fdf4; /* Light green bg */
+  border: 1px solid #bbf7d0; /* Light green border */
+  border-radius: var(--d2-radius-16);
+  padding: 24px;
+}
+.d2-pro-tip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #15803d; /* Dark green */
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.d2-pro-tip-text {
+  font-size: 13px;
+  color: #166534;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.d2-pro-tip-text:last-child {
+  margin-bottom: 0;
+}
+
+/* Empty State Card (No additional plans) */
+.d2-empty-state-card {
+  background: var(--d2-surface-secondary);
+  border: 1px dashed var(--d2-border-tertiary);
+  border-radius: var(--d2-radius-12);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 16px;
+}
+.d2-empty-state-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--d2-surface-tertiary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.d2-empty-state-icon svg,
+.d2-empty-state-icon .icons {
+  color: var(--d2-text-caption);
+}
+.d2-empty-state-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--d2-text-title);
+  margin-bottom: 8px;
+}
+.d2-empty-state-desc {
+  font-size: 13px;
+  color: var(--d2-text-caption);
+  max-width: 300px;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.d2-btn-pill {
+  border-radius: 100px;
+  font-weight: 600;
+  padding: 8px 20px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--d2-surface-tertiary);
+  color: var(--d2-text-title);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.d2-btn-pill:hover {
+  background: var(--d2-border-tertiary);
+}
+
+/* =========================================================
+   Step 4: Course Content
+   ========================================================= */
+
+/* Single full width wrapper overrider if needed */
+.d2-wizard-content-full {
+  width: 100%;
+}
+
+/* Chapter / Section Card */
+.d2-chapter-card {
+  border: 1px solid var(--d2-border-fourth);
+  border-radius: var(--d2-radius-16);
+  background: var(--d2-surface-on-page);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.d2-chapter-header {
+  background: var(--d2-surface-secondary);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--d2-border-fourth);
+}
+
+.d2-drag-handle {
+  color: var(--d2-text-caption);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+}
+.d2-drag-handle:active {
+  cursor: grabbing;
+}
+
+.d2-chapter-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--d2-text-title);
+  margin: 0;
+  flex: 1; /* Pushes the rest to the right */
+}
+
+.d2-chapter-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Badges */
+.d2-badge {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.d2-badge-ready {
+  background: #dcfce7; /* Light green bg */
+  color: #16a34a; /* Green text */
+}
+.d2-badge-draft {
+  background: var(--d2-surface-tertiary);
+  color: var(--d2-text-caption);
+}
+
+/* Action Buttons */
+.d2-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--d2-text-caption);
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+.d2-action-btn:hover {
+  color: var(--d2-text-body);
+}
+
+/* Chapter Body */
+.d2-chapter-body {
+  padding: 24px 20px 20px;
+}
+
+/* Sub-items list wrapper */
+.d2-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Lesson Card parent */
+.d2-lesson-card {
+  border: 1px solid var(--d2-border-fourth);
+  border-radius: var(--d2-radius-12);
+  background: var(--d2-surface-on-page);
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s;
+}
+.d2-lesson-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+/* Lesson Header contains the flex layout */
+.d2-lesson-header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.d2-lesson-icon {
+  color: var(--d2-text-caption);
+  display: flex;
+  align-items: center;
+}
+.d2-lesson-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--d2-text-title);
+  margin: 0;
+  flex: 1;
+}
+.d2-lesson-meta {
+  font-size: 13px;
+  color: var(--d2-text-caption);
+  font-weight: 500;
+}
+
+/* Inline Add Buttons Footer */
+.d2-inline-add-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.d2-add-btn-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--d2-text-title);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.d2-add-btn-item:hover {
+  color: #16a34a; /* Hover green */
+}
+.d2-add-btn-item svg {
+  color: var(--d2-text-title);
+  transition: color 0.2s;
+}
+.d2-add-btn-item:hover svg {
+  color: #16a34a;
+}
+
+/* Empty Chapter State */
+.d2-chapter-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0 10px;
+}
+.d2-empty-circle {
+  width: 48px;
+  height: 48px;
+  background: var(--d2-surface-tertiary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--d2-text-caption);
+  margin-bottom: 12px;
+}
+.d2-empty-msg {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--d2-text-caption);
+  margin-bottom: 16px;
+}
+.d2-btn-soft-green {
+  background: #dcfce7;
+  color: #16a34a;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.d2-btn-soft-green:hover {
+  opacity: 0.85;
+}
+
+/* Dashed Add Section Button */
+.d2-add-section-dashed {
+  border: 1.5px dashed var(--d2-text-caption);
+  border-radius: var(--d2-radius-16);
+  background: transparent;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--d2-text-title);
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+.d2-add-section-dashed:hover {
+  background: color-mix(in srgb, var(--d2-surface-tertiary) 50%, transparent);
+}
+.d2-add-section-dashed .add-circle-icon {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--d2-text-caption);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: var(--d2-text-caption);
+}
+.d2-add-section-dashed span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------
+   STEP 5: COURSE BEHAVIOR COMPONENTS
+------------------------------------------------------- */
+
+/* Split layout block for Prerequisites & Related */
+.d2-split-block {
+  display: flex;
+  gap: 24px;
+}
+.d2-split-block.has-items .d2-split-empty {
+  display: none;
+}
+.d2-split-form {
+  flex: 1;
+}
+.d2-split-empty {
+  flex: 1;
+  background: var(--d2-surface-primary);
+  border: 1px dashed var(--d2-border-fourth);
+  border-radius: var(--d2-radius-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+}
+.d2-split-empty-icon {
+  color: var(--d2-text-caption);
+  margin-bottom: 12px;
+}
+.d2-split-empty h5 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--d2-text-heading);
+  margin-bottom: 8px;
+}
+.d2-split-empty p {
+  font-size: 12px;
+  color: var(--d2-text-body);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+/* Progression Selectable Cards */
+.d2-prog-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.d2-prog-card {
+  border: 1px solid var(--d2-border-third);
+  border-radius: var(--d2-radius-12);
+  background: var(--d2-surface-secondary);
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.d2-prog-card.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, var(--d2-surface-secondary));
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.d2-prog-card-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--d2-radius-8);
+  background: var(--d2-surface-tertiary);
+  color: var(--d2-text-caption);
+  transition: all 0.2s;
+}
+.d2-prog-card.active .d2-prog-card-icon {
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+}
+.d2-prog-card h5 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--d2-text-title);
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+.d2-prog-card.active h5 {
+  color: var(--primary);
+}
+.d2-prog-card p {
+  font-size: 11px;
+  color: var(--d2-text-caption);
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+.d2-prog-card.active p {
+  color: var(--d2-text-body);
+}
+
+/* Logic & Rules Layouts */
+.d2-logic-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.d2-logic-btn {
+  flex: 1;
+  background: var(--d2-surface-secondary);
+  border: 1px solid var(--d2-border-third);
+  border-radius: var(--d2-radius-8);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.d2-logic-btn.active {
+  background: color-mix(in srgb, var(--primary) 8%, #ffffff);
+  border-color: var(--primary);
+}
+.d2-logic-btn span {
+  font-size: 13px;
+  color: var(--d2-text-subheading);
+}
+.d2-logic-btn input[type="radio"] {
+  accent-color: var(--d2-primary);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.d2-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.d2-rule-item {
+  background: var(--d2-surface-secondary);
+  border: 1px solid var(--d2-border-third);
+  border-radius: var(--d2-radius-8);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.d2-rule-item span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--d2-text-subheading);
+}
+
+/* Custom Input Suffix for percentages */
+.d2-input-group-suffix {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--d2-text-caption);
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: none;
+}
